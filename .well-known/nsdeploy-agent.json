@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "dock_rehearsal",
+  "front_man": "dock_rehearsal",
+  "available": false,
+  "reason": "Public reads are exposed through the action bridge."
+}
