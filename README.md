@@ -192,4 +192,8 @@ These are the published example networks. **Change sites** sets the destinations
 
 The route check covers opening widths and a rectangular footprint at a right-angle corner. It does not calculate height clearance, cart envelopes, tilt in motion, wall projections, construction tolerances, floor loads or a continuous path between the three illustrated poses. The move-in sheet records public conditions and its receipt times. It does not schedule a move.
 
-**Unverified** Live hosting and its response headers, browser rendering and accessibility, browser bridge execution, printing, and chat with a live router and a visitor-selected profile require on-site checks. The keyless example uses two sites operated by this project.
+The example uses two sites operated by this project.
+
+**Checked on December 23, 2026, on the public pages.** The organizer's `check_site.mjs` reported PASS for the desk, without a real model request because no Otari key was set. In desktop Chrome the keyless rehearsal reached both sites after approval and produced the plan. The same steps worked with the keyboard alone, and the move-in sheet printed on one page. With `gpt-5.5`, chat ran both reads, asked the building about 11:00 and changed one size.
+
+**Unverified** The default model, screen readers and physical phones.
