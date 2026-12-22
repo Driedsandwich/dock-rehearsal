@@ -1,0 +1,65 @@
+{
+  "brand": "Kestrel Instruments",
+  "networks": [
+    {
+      "name": "kestrel_delivery",
+      "front_man": "kestrel_delivery",
+      "hocon": "./kestrel_delivery.network.json",
+      "description": "Read the model's public warranty conditions for uncrating before final placement.",
+      "sample_queries": [
+        "What are the public uncrating terms for QX-7?",
+        "What if the QX-7 shock logger was tripped?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "byok_router": "https://api.otari.ai/api/v1",
+    "mock": false
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "The public delivery network answers from its own site's read."
+  },
+  "actions": {
+    "version": 1,
+    "module": "./bridge/bridge-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_uncrating_terms"
+    ]
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "kestrel_delivery",
+        "front_man": "kestrel_delivery",
+        "aliases": [
+          "kestrel_delivery"
+        ],
+        "url": "kestrel_delivery"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "public_mcp_facade": false
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "kestrel_delivery",
+    "front_man": "kestrel_delivery",
+    "available": false,
+    "reason": "Public reads are exposed through the action bridge."
+  }
+}

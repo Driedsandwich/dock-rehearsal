@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{name}}</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23102C48'/%3E%3Cpath d='M5 7h22v20h-8V15H5Z' fill='none' stroke='%23D5E4F0' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./shared/palette.css">
+  <link rel="stylesheet" href="./shared/peer.css">
+  <script type="module" src="./shared/peer.mjs"></script>
+</head>
+<body data-site="{{role}}">
+  <main>
+    <header><p>{{category}}</p><h1>{{name}}</h1></header>
+    <article>
+      <h2>{{topic}}</h2>
+      <p>{{message}}</p>
+      <button id="try-read" type="button" disabled>{{button}}</button>
+      <output id="read-result" aria-live="polite">{{terms}}</output>
+    </article>
+    <footer><p>Example site run by the Dock Rehearsal project.</p></footer>
+  </main>
+</body>
+</html>

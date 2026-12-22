@@ -1,0 +1,68 @@
+/* Blueprint */
+/* audit:contrast body normal --text --background */
+/* audit:contrast body-on-surface normal --text --surface */
+/* audit:contrast body-on-strong normal --text --surface-strong */
+/* audit:contrast muted-copy normal --text-muted --background */
+/* audit:contrast muted-on-surface normal --text-muted --surface */
+/* audit:contrast on-accent normal --on-accent --accent */
+/* audit:contrast on-success normal --on-success --success */
+/* audit:contrast on-danger normal --on-danger --danger */
+/* audit:contrast on-warning normal --on-warning --warning */
+/* audit:contrast focus nontext --focus --background */
+/* audit:contrast source-letter normal --on-source --decision-3 */
+/* audit:contrast shortage-copy normal --decision-2 --surface */
+/* audit:contrast clearance-copy normal --decision-1 --surface */
+/* audit:contrast summary-check nontext --success --surface-strong */
+/* audit:contrast decision-1 nontext --decision-1 --surface */
+/* audit:contrast decision-2 nontext --decision-2 --surface */
+/* audit:contrast decision-3 nontext --decision-3 --surface */
+/* audit:contrast plan-wall nontext --plan-wall --plan-ground */
+/* audit:contrast plan-wall-on-floor nontext --plan-wall --plan-floor */
+/* audit:contrast plan-dim nontext --plan-dim --plan-ground */
+/* audit:contrast plan-dim-on-floor nontext --plan-dim --plan-floor */
+/* audit:contrast plan-route nontext --plan-route --plan-floor */
+/* audit:contrast plan-label normal --plan-ink --plan-ground */
+/* audit:contrast plan-label-on-floor normal --plan-ink --plan-floor */
+/* audit:contrast plan-clear nontext --plan-clear --plan-floor */
+/* audit:contrast plan-alert nontext --plan-alert --plan-floor */
+/* audit:contrast plan-alert-on-ground nontext --plan-alert --plan-ground */
+/* audit:contrast plan-hatch nontext --hatch-ink --hatch-base */
+/* audit:ladder grayscale --surface --background --surface-strong --border --text-muted --text */
+/* audit:group decisions --decision-1 --decision-2 --decision-3 */
+/* audit:group key-role-separation --accent --success --decision-1 */
+/* audit:group negative-role-separation --danger --decision-2 */
+/* audit:group action-and-decisions --accent --decision-1 --decision-2 --decision-3 */
+
+:root {
+  --background: #D9D9D9;
+  --surface: #FFFFFF;
+  --surface-strong: #C1C1C1;
+  --border: #858585;
+  --text: #202020;
+  --text-muted: #4A4A4A;
+  --accent: #214E83;
+  --decision-1: #007659;
+  --decision-2: #A03D21;
+  --decision-3: #712953;
+  --success: #114323;
+  --danger: #FFA381;
+  --on-accent: #FFFFFF;
+  --on-success: #FFFFFF;
+  --on-danger: #121212;
+  --warning: #DCA52A;
+  --on-warning: #121212;
+  --focus: #333A47;
+  --on-source: #FFFFFF;
+  --plan-ground: #102C48;
+  --plan-floor: #20415D;
+  --plan-wall: #D5E4F0;
+  --plan-dim: #A9C4DC;
+  --plan-route: #F4FAFF;
+  --plan-ink: #F4FAFF;
+  --plan-clear: #83E5CB;
+  --plan-alert: #FFA381;
+  --hatch-base: #102C48;
+  --hatch-ink: #FFA381;
+  --stripe-light: #A03D21;
+  --stripe-dark: #A03D21;
+}

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; frame-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>Dock Rehearsal</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23102C48'/%3E%3Cpath d='M5 7h22v20h-8V15H5Z' fill='none' stroke='%23D5E4F0' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./shared/palette.css">
+  <link rel="stylesheet" href="./desk.css">
+  <link rel="stylesheet" href="./assistant.css">
+  <script type="module" src="./page.mjs"></script>
+  <script type="module" src="./assistant.mjs"></script>
+</head>
+<body>
+  <main class="page" id="desk-page">
+    <header class="masthead">
+      <h1 id="desk-title">Dock Rehearsal</h1>
+      <p class="subject">Kestrel <span id="model-name"></span> mass spectrometer</p>
+    </header>
+    <div class="workspace">
+      <section class="drawing" aria-label="Route">
+        <div class="toolbar">
+          <div class="route-actions">
+            <div class="switch" role="group" aria-label="Load">
+              <button type="button" id="crated" aria-pressed="true">Crated</button>
+              <button type="button" id="uncrated" aria-pressed="false">Uncrated</button>
+            </div>
+            <button type="button" id="edit-sizes">Edit sizes</button>
+          </div>
+          <dl class="sizes">
+            <div><dt>Crated</dt><dd id="crated-summary"></dd></div>
+            <div><dt>Uncrated</dt><dd id="uncrated-summary"></dd></div>
+          </dl>
+        </div>
+        <figure>
+          <svg class="plan" id="route-plan" viewBox="0 0 866 551" role="img" aria-labelledby="plan-title plan-desc"></svg>
+          <figcaption>
+            <div id="drawing-verdicts" class="drawing-verdicts"></div>
+            <ol id="station-key" class="station-key" aria-label="Route stations"></ol>
+            <details class="sent" id="sent">
+              <summary><strong>Sent</strong> <span id="sent-count"></span> · Floor plan fields 0 · Size fields 0</summary>
+              <ol id="sent-entries"></ol>
+            </details>
+          </figcaption>
+        </figure>
+        <details class="route-notes">
+          <summary id="route-summary"></summary>
+          <ol id="route-checks"></ol>
+          <p>Width and right-angle footprint only. Height, carts, tilt in motion, wall projections, floor loads and the continuous path between poses are outside this check.</p>
+        </details>
+      </section>
+
+      <aside class="sidebar" aria-label="Site replies and move-in plan">
+        <div class="site-actions">
+          <button class="ask" type="button" id="ask-sites">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 4h14v10H9l-4 3v-3H3V4Zm17 4h1v11h-3v2l-4-2h-3v-2"/></svg>
+            Ask both sites
+          </button>
+          <button class="undo" type="button" id="undo" disabled>Undo</button>
+        </div>
+        <div class="responses" id="responses">
+          <article class="response" id="maker-reply"></article>
+          <article class="response" id="building-reply"></article>
+        </div>
+        <div class="merge" id="merge" aria-hidden="true" hidden></div>
+        <section class="result" id="result" aria-labelledby="result-title" hidden>
+          <header class="updated">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>
+            <h2 id="result-title">Move-in plan updated</h2>
+          </header>
+          <div class="result-body">
+            <div class="plan-copy" id="plan-copy"></div>
+            <dl class="summary">
+              <div><dt>Status</dt><dd>Uncrated</dd></div>
+              <div><dt>Route</dt><dd>Clears</dd></div>
+              <div><dt>Arrival</dt><dd>Lab 3F</dd></div>
+            </dl>
+            <p class="tilt" id="tilt"></p>
+            <button class="export" id="export" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"/></svg>
+              Export move-in sheet
+            </button>
+          </div>
+        </section>
+        <p id="desk-status" class="desk-status" role="status"></p>
+        <button class="change-peers" id="change-peers" type="button">Change sites</button>
+      </aside>
+    </div>
+    <details id="assistant" class="assistant">
+      <summary>Chat with Dock Rehearsal</summary>
+      <p class="assistant-note">The size form and floor plan stay in this browser. Chat sends your typed messages and assistant tool results to the AI provider you select, including any sizes you type into chat and the place, time and conditions from a completed plan. Use Edit sizes to keep measurements out of chat. You can also review and send a follow-up policy question to either example site.</p>
+      <p id="assistant-status" role="status">Connecting the assistant.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </details>
+    <div class="edit-notice" id="edit-notice" hidden>
+      <p id="edit-preview" role="status"></p><button id="stop-edit" type="button">Stop</button>
+    </div>
+  </main>
+
+  <dialog id="size-dialog" aria-labelledby="size-heading">
+    <form id="size-form">
+      <h2 id="size-heading" tabindex="-1" autofocus>Edit sizes</h2>
+      <div class="edit-grid" id="size-fields"></div>
+      <p id="size-error" role="status"></p>
+      <div class="dialog-buttons"><button type="submit">Apply sizes</button><button type="button" data-close>Keep current sizes</button></div>
+    </form>
+  </dialog>
+  <dialog id="peer-dialog" aria-labelledby="peer-heading">
+    <form id="peer-form">
+      <h2 id="peer-heading" tabindex="-1" autofocus>Change sites</h2>
+      <p>Use two distinct sites. Enter each site’s published name and its network URL.</p>
+      <fieldset><legend>Manufacturer</legend><label>Published site name <input id="maker-name" required maxlength="100"></label>
+        <label>Network URL <input id="maker-url" required type="url" maxlength="512"></label></fieldset>
+      <fieldset><legend>Building</legend><label>Published site name <input id="building-name" required maxlength="100"></label>
+        <label>Network URL <input id="building-url" required type="url" maxlength="512"></label></fieldset>
+      <p id="peer-error" role="status"></p>
+      <div class="dialog-buttons"><button type="submit" id="verify-sites">Review identity check</button><button type="button" data-close>Keep current sites</button></div>
+    </form>
+  </dialog>
+  <dialog id="permission" aria-labelledby="permission-heading">
+    <h2 id="permission-heading" tabindex="-1" autofocus></h2>
+    <p id="permission-note"></p>
+    <ul id="permission-items"></ul>
+    <div class="dialog-buttons">
+      <button id="approve" type="button"></button><button id="decline" type="button">Do not contact</button>
+    </div>
+  </dialog>
+  <dialog id="sheet-dialog" aria-labelledby="sheet-heading">
+    <h2 id="sheet-heading" tabindex="-1" autofocus>Move-in sheet</h2>
+    <label id="sheet-choose" class="sheet-choice">Uncrating window <select id="sheet-option"></select></label>
+    <article id="move-sheet"></article>
+    <div class="dialog-buttons">
+      <button id="print-sheet" type="button">Print sheet</button>
+      <button id="text-sheet" type="button">Download text</button>
+      <button type="button" data-close>Close sheet</button>
+    </div>
+  </dialog>
+</body>
+</html>

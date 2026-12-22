@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "harborgate_delivery",
+  "front_man": "harborgate_delivery",
+  "available": false,
+  "reason": "Public reads are exposed through the action bridge."
+}

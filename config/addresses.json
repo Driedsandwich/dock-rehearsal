@@ -1,0 +1,23 @@
+{
+  "site": {
+    "folder": "site",
+    "name": "Dock Rehearsal",
+    "network": "dock_rehearsal",
+    "public": "https://driedsandwich.github.io/dock-rehearsal/",
+    "local": "http://localhost:8080/dock-rehearsal/"
+  },
+  "maker": {
+    "folder": "peers/kestrel-instruments",
+    "name": "Kestrel Instruments",
+    "network": "kestrel_delivery",
+    "public": "https://dock-rehearsal-kestrel.vercel.app/",
+    "local": "http://127.0.0.1:8081/"
+  },
+  "building": {
+    "folder": "peers/harborgate-tower",
+    "name": "Harborgate Tower",
+    "network": "harborgate_delivery",
+    "public": "https://dock-rehearsal-harborgate.vercel.app/",
+    "local": "http://127.0.0.1:8082/"
+  }
+}

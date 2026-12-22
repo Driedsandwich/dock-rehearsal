@@ -1,0 +1,27 @@
+#assistant { margin-block: .6rem 0; }
+#assistant summary { font-weight: 700; }
+#assistant[open] { padding: 12px; }
+.assistant-note { margin-block: .5rem; }
+#agent-app {
+  --ns-font: system-ui, sans-serif;
+  --ns-bg: var(--background);
+  --ns-fg: var(--text);
+  --ns-primary: var(--text) !important;
+  --ns-accent: var(--decision-3) !important;
+  --ns-border: var(--border);
+  --ns-panelbg: var(--surface);
+  --ns-msgbg: var(--surface);
+  --ns-muted: var(--text-muted);
+}
+.assistant-panels { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 16px; margin-top: 16px; }
+#agent-app.ns-composed-app [data-ns-slot="chat"] { height: min(720px, 75vh); }
+#agent-app .ns-chat { background: var(--ns-bg); }
+#agent-app input[type="checkbox"], #agent-app input[type="radio"] { width: auto; }
+#agent-app .ns-header, #agent-app .ns-consent-actions { flex-wrap: wrap; }
+#agent-app .ns-settings-body label { margin: 4px 0; font-weight: 400; }
+#agent-app .ns-widget label, #agent-app button { margin: 0; }
+#agent-app .ns-w-choice { color: var(--ns-fg); }
+#agent-app .ns-w-choice:disabled:hover, #agent-app .ns-consent { background: var(--surface); }
+#agent-app .ns-msgs:has(.ns-consent-actions) > .ns-turn-status { display: none; }
+#agent-app .ns-msg { overflow-wrap: break-word; }
+@media (max-width: 760px) { .assistant-panels { grid-template-columns: minmax(0, 1fr); } }

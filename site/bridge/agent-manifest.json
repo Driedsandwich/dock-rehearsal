@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "dock_rehearsal"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "brand": "Harborgate Tower",
+  "networks": [
+    {
+      "name": "harborgate_delivery",
+      "front_man": "harborgate_delivery",
+      "hocon": "./harborgate_delivery.network.json",
+      "description": "Read public uncrating locations, time windows and floor protection requirements.",
+      "sample_queries": [
+        "Where and when may a delivery be uncrated?",
+        "Can we uncrate at 11:00?",
+        "Can you book the elevator?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "byok_router": "https://api.otari.ai/api/v1",
+    "mock": false
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "The public delivery network answers from its own site's read."
+  },
+  "actions": {
+    "version": 1,
+    "module": "./bridge/bridge-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_delivery_rules"
+    ]
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "harborgate_delivery",
+        "front_man": "harborgate_delivery",
+        "aliases": [
+          "harborgate_delivery"
+        ],
+        "url": "harborgate_delivery"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "public_mcp_facade": false
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "harborgate_delivery",
+    "front_man": "harborgate_delivery",
+    "available": false,
+    "reason": "Public reads are exposed through the action bridge."
+  }
+}

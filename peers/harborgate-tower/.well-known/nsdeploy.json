@@ -1,0 +1,17 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "harborgate_delivery",
+      "front_man": "harborgate_delivery",
+      "aliases": [
+        "harborgate_delivery"
+      ],
+      "url": "harborgate_delivery"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

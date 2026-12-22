@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "kestrel_delivery",
+  "front_man": "kestrel_delivery",
+  "available": false,
+  "reason": "Public reads are exposed through the action bridge."
+}

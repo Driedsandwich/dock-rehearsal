@@ -1,0 +1,75 @@
+{
+  "brand": "Dock Rehearsal",
+  "networks": [
+    {
+      "name": "dock_rehearsal",
+      "front_man": "dock_rehearsal",
+      "hocon": "./dock_rehearsal.network.json",
+      "description": "Rehearse a measured equipment move and combine its manufacturer and building conditions.",
+      "sample_queries": [
+        "What is the current move-in plan?",
+        "Set the loading dock opening to 1300 mm.",
+        "Ask both delivery sites.",
+        "What if the shock logger was tripped?",
+        "Can we uncrate at 11:00?",
+        "Can you book a delivery?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "byok_router": "https://api.otari.ai/api/v1",
+    "mock": false
+  },
+  "allowed_peers": [
+    "https://dock-rehearsal-kestrel.vercel.app",
+    "https://dock-rehearsal-harborgate.vercel.app"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Chat may call the listed delivery networks after per-request visitor approval."
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "read_plan",
+      "edit_size",
+      "ask_delivery_sites",
+      "check_corner"
+    ]
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "dock_rehearsal",
+        "front_man": "dock_rehearsal",
+        "aliases": [
+          "dock_rehearsal"
+        ],
+        "url": "dock_rehearsal"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "public_mcp_facade": false
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "dock_rehearsal",
+    "front_man": "dock_rehearsal",
+    "available": false,
+    "reason": "Public reads are exposed through the action bridge."
+  }
+}
