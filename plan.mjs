@@ -74,10 +74,12 @@ const receiptTime = new Intl.DateTimeFormat("en-GB", {
 
 export const formatReceiptTime = at => `${receiptTime.format(new Date(at))} UTC`;
 
+export const sheetScope = "Rehearsal only. It checks opening widths and a right-angle corner. Verify height, carts, floor loads and the full path on site before a move.";
+
 export function sheetText(plan, model, selected) {
   const rows = sheetRows(plan, selected).map(row => {
     const citations = row.sources.map(({ name, at, condition }) => `    ${name} · ${formatReceiptTime(at)} · ${condition}`);
     return [`• ${row.text}`, ...citations].join("\n");
   });
-  return [`Move-in sheet · ${model}`, "Uncrated route to Lab 3F", "", ...rows].join("\n");
+  return [`Move-in sheet · ${model}`, "Uncrated route to Lab 3F", "", ...rows, "", sheetScope].join("\n");
 }

@@ -16,6 +16,8 @@ body {
 h1, h2, p, figure, dl, dd { margin: 0; }
 h1 { font-size: clamp(26px, 2.5vw, 36px); letter-spacing: -.055em; line-height: 1.03; }
 .subject { padding-left: 22px; border-left: 1px solid var(--border); font-size: 18px; color: var(--text-muted); }
+.purpose { max-width: 62ch; margin-left: auto; font-size: 14px; line-height: 1.4; color: var(--text-muted); }
+.purpose strong { color: var(--text); }
 .workspace {
   display: grid;
   grid-template-columns: minmax(0, 2.35fr) minmax(0, 1fr);
@@ -160,6 +162,7 @@ dd { color: var(--text-muted); font: 12.5px/1.25 ui-monospace, "Courier New", mo
   .masthead { display: block; min-height: 0; padding: 14px 0 11px; }
   h1 { font-size: 30px; }
   .subject { border: 0; padding: 0; margin-top: 4px; font-size: 14px; }
+  .purpose { max-width: none; margin-top: 6px; font-size: 13px; }
   .workspace { grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 10px; }
   .toolbar { display: grid; gap: 8px; margin-bottom: 10px; }
   .route-actions { justify-content: space-between; }
@@ -281,6 +284,7 @@ input, select { font: inherit; padding: 6px; color: var(--text); background: var
 .sheet-choice { display: block; margin-bottom: 10px; }
 .sheet-row { break-inside: avoid; padding-block: 7px; border-bottom: 1px solid var(--border); }
 .sheet-source { font-size: .84rem; color: var(--text-muted); }
+.sheet-scope { margin-top: 12px; font-size: .84rem; }
 @media (max-width: 1050px) {
   .drawing-verdicts { display: grid; }
   .drawing-verdict { padding: 9px 12px 11px; background: var(--surface); border: 1px solid var(--border); border-top: 3px solid; }

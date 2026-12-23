@@ -27,7 +27,7 @@ export class Desk {
     const verdict = this.verdict;
     if (verdict.tone === "pending") return { text: `${verdict.label}: ${verdict.title}. ${verdict.detail}. ${this.uncratingIssue()}` };
     if (this.pending) return { text: "The desk is waiting for permission or site replies." };
-    if (this.route.fits) return { text: this.notice || "The crated load clears the measured route. No uncrating is needed." };
+    if (this.route.fits) return { text: this.notice || "The crated load clears the checked openings and corner. No uncrating is needed." };
     const stop = this.route.firstStop;
     const place = stop.label === "Corner" ? "Corner C2" : stop.label;
     const uncrated = checkRoute(this.sizes.uncrated, this.sizes.route);
