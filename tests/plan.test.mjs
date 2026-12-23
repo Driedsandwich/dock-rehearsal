@@ -21,6 +21,7 @@ test("one plan grounds each row and exports each source and receipt time", () =>
   assert.deepEqual(result.rows.map(row => row.sources.map(source => source.role)), [["maker", "building"], ["maker"], ["building"], ["maker"]]);
   assert.match(sheetText(result, inputs.model), /18 Jan 2026, 07:25 UTC/);
   assert.match(sheetText(result, inputs.model), /6 mm steel plate/);
+  assert.match(sheetText(result, inputs.model), /Verify height, carts, floor loads and the full path on site before a move\.$/);
   assert.ok(result.rows.every(row => row.sources.every(source => source.at === at && source.condition.length > 8)));
 });
 

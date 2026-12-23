@@ -103,7 +103,7 @@ export function shortfall(value) {
 export function routeStatus(result) {
   if (!result.ok) return result.reason;
   const stop = result.firstStop;
-  if (!stop) return "The load clears the measured route.";
+  if (!stop) return "The load clears the checked openings and corner.";
   if (stop.tooWide) return "The load is wider than a corridor at Corner C2.";
   return `${stop.label} ${stop.id} is ${shortfall(stop.margin)} mm short.`;
 }

@@ -5,7 +5,7 @@ import { PeerPolicy } from "./peer-policy.mjs";
 import { modelNumber } from "./shared/contracts.mjs";
 import { renderDrawing } from "./drawing.mjs";
 import { checkRoute, gates, millimeters, routeVerdict, sizeFields } from "./route.mjs";
-import { formatReceiptTime, sheetRows, sheetText } from "./plan.mjs";
+import { formatReceiptTime, sheetRows, sheetScope, sheetText } from "./plan.mjs";
 
 const roles = { maker: "Manufacturer", building: "Building" };
 const questions = {
@@ -329,7 +329,7 @@ export function startPage() {
         block.append(node("strong", row.text), ...row.sources.map(source =>
           node("p", `${source.name} · ${formatReceiptTime(source.at)} · ${source.condition}`, "sheet-source")));
         return block;
-      }));
+      }), node("p", sheetScope, "sheet-scope"));
     };
     chooser.onchange = paper;
     paper();
