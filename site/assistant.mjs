@@ -19,7 +19,7 @@ async function start() {
     const greeting = document.querySelector("#ns-msgs .ns-msg.bot");
     if (greeting) greeting.textContent = "I can read the current plan, preview a size edit, prepare the two public reads or ask an example site a follow-up question.";
   } catch {
-    status.textContent = "Chat is unavailable. Edit sizes and Ask both sites are available above.";
+    status.textContent = "Chat is unavailable. Reload the page to try again. Edit sizes and Ask both sites are available above.";
   }
 }
 
