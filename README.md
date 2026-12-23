@@ -198,4 +198,6 @@ The example uses two sites operated by this project.
 
 **Checked on December 23, 2026, on the public pages.** The organizer's `check_site.mjs` reported PASS for the desk, without a real model request because no Otari key was set. In desktop Chrome the keyless rehearsal reached both sites after approval and produced the plan. The same steps worked with the keyboard alone, and the move-in sheet printed on one page. With `gpt-5.5`, chat ran both reads, asked the building about 11:00 and changed one size.
 
-**Unverified** The default model, screen readers and physical phones.
+The keyless rehearsal and the move-in sheet also worked by touch in Chrome on one Android 13 phone. Chat was not tried there.
+
+**Unverified** The default model, screen readers, iPhones and other phones.
